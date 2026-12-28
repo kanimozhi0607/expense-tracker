@@ -1,14 +1,31 @@
-# Expense Tracker
+# SmartSpend
 
-Flask + SQLite web app.
+Smart personal finance and expense management system.
 
-Day 1: register, log in, log out.
+**Stack:** React, Tailwind CSS, Node.js, Express, MongoDB
 
-## Run
+## Progress
 
-```
-pip install -r requirements.txt
-python app.py
-```
+- [x] Day 1: project setup, register, log in, log out
+- [ ] Day 2: dashboard and transactions
+- [ ] Day 3: budgets and savings goals
+- [ ] Day 4: analytics, testing and deployment
 
-Then open http://127.0.0.1:5000
+## Run locally
+
+You need Node.js 20.19 or newer and a MongoDB connection string (for example, from a free MongoDB Atlas cluster).
+
+1. Copy `server/.env.example` to `server/.env` and fill in both values.
+2. Start the server:
+
+       cd server
+       npm install
+       npm run dev
+
+3. In a second terminal, start the website:
+
+       cd client
+       npm install
+       npm run dev
+
+4. Open http://localhost:5173
