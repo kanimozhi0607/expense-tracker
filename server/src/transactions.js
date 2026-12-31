@@ -2,15 +2,10 @@ import { Router } from 'express'
 import mongoose from 'mongoose'
 import { requireAuth } from './auth.js'
 import Transaction, { CATEGORIES, METHODS } from './Transaction.js'
+import { isDate } from './validate.js'
 
 const router = Router()
 router.use(requireAuth)
-
-const isDate = (v) => {
-  if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false
-  const d = new Date(`${v}T00:00:00Z`)
-  return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(v)
-}
 
 // Returns clean fields, or null if anything is invalid
 function parse(body = {}) {

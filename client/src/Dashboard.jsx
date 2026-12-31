@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { api } from './api.js'
 import { cardClass, inputClass, money, today } from './shared.js'
 import TransactionList from './TransactionList.jsx'
+import BudgetList from './BudgetList.jsx'
 
 export default function Dashboard() {
   const [month, setMonth] = useState(today().slice(0, 7))
@@ -12,8 +13,8 @@ export default function Dashboard() {
     let current = true // ignore replies for a month that is no longer selected
     setData(null)
     setError('')
-    api(`/transactions/summary?month=${month}`)
-      .then((d) => current && setData(d))
+    Promise.all([api(`/transactions/summary?month=${month}`), api(`/budgets?month=${month}`)])
+      .then(([summary, b]) => current && setData({ ...summary, budgets: b.budgets }))
       .catch((e) => current && setError(e.message))
     return () => { current = false }
   }, [month])
@@ -35,6 +36,10 @@ export default function Dashboard() {
                 <p className="mt-1 text-xl font-bold break-words">{money(value)}</p>
               </div>
             ))}
+          </div>
+          <div className={cardClass}>
+            <h3 className="mb-3 font-semibold">Budget progress</h3>
+            <BudgetList items={data.budgets} />
           </div>
           <div className={cardClass}>
             <h3 className="font-semibold">Recent transactions</h3>

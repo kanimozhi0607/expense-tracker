@@ -8,7 +8,7 @@ Smart personal finance and expense management system.
 
 - [x] Day 1: project setup, register, log in, log out
 - [x] Day 2: dashboard and transactions
-- [ ] Day 3: budgets and savings goals
+- [x] Day 3: budgets and savings goals
 - [ ] Day 4: analytics, testing and deployment
 
 ## Run locally
